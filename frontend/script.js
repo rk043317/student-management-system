@@ -1,5 +1,5 @@
 // FastAPI backend URL. Keep this as-is when backend runs on your computer.
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://student-management-system-jyxu.onrender.com";
 const PAGE_LIMIT = 8;
 
 let currentPage = 1;
