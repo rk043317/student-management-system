@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentHub | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Student<span class="brand-light">Hub</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="students"><span>♙</span> All students</button>
+        <button class="nav-link" data-view="add"><span>＋</span> Add student</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Student records</strong><p>Manage student details from one place.</p></div>
+        <div class="api-status"><span class="status-dot" id="statusDot"></span><span id="apiStatus">Checking API…</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S</span> StudentHub</div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Dashboard</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="avatar">RK</div></div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div><div class="eyebrow">OVERVIEW</div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Here’s what’s happening with your students.</p></div>
+          <button class="btn btn-primary" id="headerAddBtn">＋ Add student</button>
+        </div>
+
+        <div id="dashboardView">
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon violet">♙</span></div><div class="stat-number" id="totalStudents">—</div><div class="stat-foot">Registered student records</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Average marks</span><span class="stat-icon blue">％</span></div><div class="stat-number" id="averageMarks">—</div><div class="stat-foot">Across all students</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Top score</span><span class="stat-icon green">↗</span></div><div class="stat-number" id="topScore">—</div><div class="stat-foot">Highest marks recorded</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon orange">▤</span></div><div class="stat-number" id="courseCount">—</div><div class="stat-foot">Different courses</div></article>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Recent students</h2><p>Latest student records from your database</p></div><button class="text-button" id="viewAllBtn">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>AGE</th><th>MARKS</th><th>GRADE</th><th>ACTIONS</th></tr></thead><tbody id="recentTable"></tbody></table></div>
+          </section>
+        </div>
+
+        <div id="studentsView" class="hidden">
+          <section class="panel">
+            <div class="toolbar">
+              <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search by student ID…" autocomplete="off"><button id="searchBtn">Search</button></div>
+              <div class="toolbar-controls">
+                <select id="courseFilter"><option value="">All courses</option></select>
+                <select id="sortBy"><option value="">Sort by</option><option value="name">Name</option><option value="age">Age</option><option value="marks">Marks</option></select>
+                <select id="sortOrder"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+                <button class="btn btn-outline" id="applySortBtn">Apply</button>
+              </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>AGE</th><th>MARKS</th><th>GRADE</th><th>EMAIL</th><th>ACTIONS</th></tr></thead><tbody id="studentTable"></tbody></table></div>
+            <div class="pagination"><span id="pageInfo">Showing students</span><div><button class="btn btn-outline btn-small" id="prevBtn">← Previous</button><button class="btn btn-outline btn-small" id="nextBtn">Next →</button></div></div>
+          </section>
+        </div>
+
+        <div id="addView" class="hidden">
+          <section class="panel form-panel"><div class="panel-heading"><div><h2 id="formTitle">Add new student</h2><p>Enter the student information below.</p></div></div>
+            <form id="studentForm">
+              <div class="form-grid">
+                <label>Student ID<input name="id" id="studentId" placeholder="e.g. S006" required></label>
+                <label>Full name<input name="name" id="studentName" placeholder="e.g. Rohit Kumar" minlength="2" maxlength="100" required></label>
+                <label>Age<input name="age" id="studentAge" type="number" min="0" max="100" placeholder="e.g. 21" required></label>
+                <label>Course<input name="course" id="studentCourse" maxlength="50" placeholder="e.g. Python" required></label>
+                <label>Marks<input name="marks" id="studentMarks" type="number" min="0" max="100" placeholder="0–100" required></label>
+                <label>Email<input name="email" id="studentEmail" type="email" placeholder="student@example.com" required></label>
+              </div>
+              <div class="form-actions"><button type="button" class="btn btn-outline" id="cancelFormBtn">Cancel</button><button type="submit" class="btn btn-primary" id="saveStudentBtn">Save student</button></div>
+            </form>
+          </section>
+        </div>
+        <div id="toast" class="toast" role="status"></div>
+      </section>
+      <footer>StudentHub <span>•</span> Connected to your FastAPI student database</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
